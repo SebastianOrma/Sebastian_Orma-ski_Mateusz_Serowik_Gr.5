@@ -1,0 +1,37 @@
+﻿@page "/"
+@inject ICarService CarService
+
+
+<h2>OtoMoto SAN</h2>
+<br />
+
+@if (isLoading)
+{
+    <div class="loader"></div>
+}
+
+@if(brands is not null && !isLoading)
+{
+    @foreach (var brand in brands)
+    {
+        <h2>@brand.Name</h2>
+    }
+}
+
+
+
+@code {
+
+    List<BrandDto>? brands;
+    bool isLoading;
+
+    protected override async Task OnInitializedAsync()
+    {
+        isLoading = true;
+        brands = await CarService.GetBrands();
+        isLoading = false;
+        StateHasChanged();
+    }
+
+
+}
