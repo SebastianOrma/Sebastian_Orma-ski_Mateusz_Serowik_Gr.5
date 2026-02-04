@@ -1,10 +1,14 @@
+/* Navbar Styles - REMOVED (Replaced by W3.CSS) */
+/* .navbar-custom styles were here */
+
 .loader {
     width: 50px;
     --b: 8px;
     aspect-ratio: 1;
     border-radius: 50%;
     background: #514b82;
-    -webkit-mask: repeating-conic-gradient(#0000 0deg,#000 1deg 70deg,#0000 71deg 90deg), radial-gradient(farthest-side,#0000 calc(100% - var(--b) - 1px),#000 calc(100% - var(--b)));
+    -webkit-mask: repeating-conic-gradient(#0000 0deg, #000 1deg 70deg, #0000 71deg 90deg), radial-gradient(farthest-side, #0000 calc(100% - var(--b) - 1px), #000 calc(100% - var(--b)));
+    mask: repeating-conic-gradient(#0000 0deg, #000 1deg 70deg, #0000 71deg 90deg), radial-gradient(farthest-side, #0000 calc(100% - var(--b) - 1px), #000 calc(100% - var(--b)));
     -webkit-mask-composite: destination-in;
     mask-composite: intersect;
     animation: l5 1s infinite;
@@ -14,4 +18,76 @@
     to {
         transform: rotate(.5turn)
     }
+}
+
+/* Custom styles below */
+
+body {
+    background-color: #f2f4f5;
+    /* Tło jak na portalach ogłoszeniowych */
+}
+
+html {
+    scroll-padding-top: 100px;
+    /* Aby linki kotwiczne nie chowały się pod menu */
+}
+
+/* Karta ogłoszenia */
+.offer-card-img {
+    height: 240px;
+    /* Keep this utility */
+    width: 100%;
+    object-fit: cover;
+}
+
+.offer-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.price-text {
+    font-weight: bold;
+    color: #009688;
+    /* w3-teal equivalent approx */
+}
+
+/* Formularz dodawania */
+.add-form-container {
+    background: white;
+    padding: 20px;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary-custom {
+    background-color: #002f34;
+    color: white;
+    border: none;
+    font-weight: 600;
+    padding: 10px 20px;
+    width: 100%;
+}
+
+.btn-primary-custom:hover {
+    background-color: #00454d;
+}
+
+/* Hero Section na Home Page */
+.hero-section {
+    background-color: #002f34;
+    padding: 40px 20px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+    text-align: center;
+    color: white;
+}
+
+.search-input {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 15px;
+    border-radius: 4px;
+    border: none;
+    font-size: 1.1rem;
 }

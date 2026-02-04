@@ -1,0 +1,185 @@
+@page "/car/{Id:int}"
+@using OtotMotoSan.Entities
+@using OtotMotoSan.Database
+@inject ICarService CarService
+@inject NavigationManager NavigationManager
+
+@if (car == null)
+{
+    @if (isLoading)
+    {
+        <div class="d-flex justify-content-center p-5">
+            <div class="loader"></div>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-danger">Nie znaleziono ogłoszenia o podanym ID.</div>
+        <a href="/" class="btn btn-outline-primary">Wróć na główną</a>
+    }
+}
+else
+{
+    <div class="w3-container w3-padding-32">
+        <a href="/" class="w3-button w3-white w3-border w3-border-light-grey w3-round w3-margin-bottom">❮ Wróć do listy</a>
+
+        <div class="w3-row-padding">
+            <!-- Lewa kolumna: Zdjęcia (Karuzela - 1 zdjęcie) -->
+            <div class="w3-col m8">
+                <div class="w3-card-4 w3-white w3-margin-bottom w3-display-container" style="position: relative;">
+                    
+                    @if(CurrentImages != null && CurrentImages.Any())
+                    {
+                        <!-- Wyświetlanie 1 zdjęcia na raz -->
+                        <div class="w3-display-container">
+                             <img src="@(string.IsNullOrEmpty(CurrentImages[currentIndex]) ? "https://via.placeholder.com/800x600?text=Brak+Zdjecia" : CurrentImages[currentIndex])" 
+                                  class="detail-img w3-image" alt="@car.Model" style="width:100%; height: 500px; object-fit: cover;">
+                             
+                             <div class="w3-display-bottomleft w3-large w3-container w3-padding-16 w3-black w3-opacity-min">
+                                 @(currentIndex + 1) / @CurrentImages.Count
+                             </div>
+                        </div>
+
+                        <!-- Przyciski nawigacji (tylko jeśli jest więcej niż 1 zdjęcie) -->
+                        @if (CurrentImages.Count > 1)
+                        {
+                            <button class="w3-button w3-black w3-display-left w3-opacity w3-hover-opacity-off" @onclick="PrevSlide">❮</button>
+                            <button class="w3-button w3-black w3-display-right w3-opacity w3-hover-opacity-off" @onclick="NextSlide">❯</button>
+                        }
+                    }
+                    else
+                    {
+                          <img src="https://via.placeholder.com/800x600?text=Brak+Zdjecia" 
+                               class="detail-img w3-image" alt="Brak zdjęcia">
+                    }
+                    
+                </div>
+                
+                <div class="w3-card-4 w3-white w3-padding w3-margin-bottom">
+                    <h3 class="w3-border-bottom w3-padding-16">Opis pojazdu</h3>
+                    <p class="description-text w3-text-dark-grey">@car.Description</p>
+                </div>
+            </div>
+
+            <!-- Prawa kolumna: Cena i Parametry -->
+            <div class="w3-col m4">
+                <div class="w3-card-4 w3-white w3-padding w3-margin-bottom">
+                    <h2 class="w3-text-teal"><b>@car.Model</b></h2>
+                    <p class="w3-opacity">Rocznik @car.Year</p>
+                    
+                    <h1 class="w3-text-red"><b>@car.Price.ToString("N0") PLN</b></h1>
+
+                    <hr />
+
+                    <table class="w3-table w3-striped w3-bordered">
+                        <tr>
+                            <td>Marka</td>
+                            <td><b>@(GetBrandName(car.BrandId))</b></td>
+                        </tr>
+                        <tr>
+                            <td>Pojemność</td>
+                            <td><b>@car.EngineCapacity.ToString("F1") L</b></td>
+                        </tr>
+                        <tr>
+                            <td>Moc</td>
+                            <td><b>@car.HorsePower KM</b></td>
+                        </tr>
+                        <tr>
+                            <td>Paliwo</td>
+                            <td><b>@car.FuelType</b></td>
+                        </tr>
+                         <tr>
+                            <td>Skrzynia</td>
+                            <td><b>@car.Transmission</b></td>
+                        </tr>
+                        <tr>
+                            <td>Stan</td>
+                            <td>
+                                @if(car.IsDamaged) { <span class="w3-tag w3-red">Uszkodzony</span> } 
+                                else { <span class="w3-tag w3-green">Nieuszkodzony</span> }
+                            </td>
+                        </tr>
+                    </table>
+
+                    <button class="w3-button w3-block w3-teal w3-margin-top w3-padding-large w3-hover-teal">Skontaktuj się ze sprzedawcą</button>
+                    <div class="w3-center w3-margin-top w3-small w3-text-grey">
+                        <i class="bi bi-shield-check"></i> Sprzedawca zweryfikowany
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<style>
+    /* Custom override needed just for image aspect if needed, but W3 handles width */
+    .detail-img {
+        width: 100%;
+        max-height: 500px;
+        object-fit: cover;
+    }
+    .description-text {
+        font-size: 1.05rem;
+        line-height: 1.6;
+        white-space: pre-wrap;
+    }
+</style>
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+
+    private Car? car;
+    private List<BrandDto>? brands;
+    private bool isLoading = true;
+    
+    // Karuzela
+    private List<string> CurrentImages = new List<string>();
+    private int currentIndex = 0;
+
+    protected override async Task OnInitializedAsync()
+    {
+        isLoading = true;
+        car = await CarService.GetCarById(Id);
+        brands = await CarService.GetBrands();
+
+        if (car != null)
+        {
+            // Budujemy listę wszystkich zdjęć (Główne + Dodatkowe)
+            CurrentImages.Add(car.Image);
+            if (car.AdditionalImages != null)
+            {
+                CurrentImages.AddRange(car.AdditionalImages);
+            }
+        }
+
+        isLoading = false;
+    }
+
+    private string GetBrandName(int brandId)
+    {
+        return brands?.FirstOrDefault(b => b.Id == brandId)?.Name ?? "Inna";
+    }
+
+    private void NextSlide()
+    {
+        if (CurrentImages.Count <= 1) return;
+        
+        currentIndex++;
+        if (currentIndex >= CurrentImages.Count)
+        {
+            currentIndex = 0;
+        }
+    }
+
+    private void PrevSlide()
+    {
+         if (CurrentImages.Count <= 1) return;
+
+         currentIndex--;
+         if (currentIndex < 0)
+         {
+             currentIndex = CurrentImages.Count - 1;
+         }
+    }
+}

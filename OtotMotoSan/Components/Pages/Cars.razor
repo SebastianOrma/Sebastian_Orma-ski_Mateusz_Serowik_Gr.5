@@ -1,0 +1,148 @@
+@page "/cars"
+@using OtotMotoSan.Entities
+@using OtotMotoSan.Database
+@inject ICarService CarService
+@rendermode InteractiveServer
+
+<div class="w3-row-padding w3-margin-top">
+    <!-- Lista Ogłoszeń (Lewa Strona) -->
+    <div class="w3-col m8">
+        <h3 class="w3-text-dark-grey w3-border-bottom w3-border-light-grey w3-padding-16">Wszystkie ogłoszenia</h3>
+
+        @if (cars == null)
+        {
+            <div class="w3-center w3-padding-32">
+                <div class="loader"></div>
+            </div>
+        }
+        else if (!cars.Any())
+        {
+            <div class="w3-panel w3-blue w3-padding-16">Brak ogłoszeń w bazie. Dodaj pierwsze!</div>
+        }
+        else
+        {
+            <div class="w3-row-padding w3-grayscale-min">
+                @foreach (var car in cars)
+                {
+                    <div class="w3-col l6 m12 w3-margin-bottom">
+                        <a href="car/@car.Id" class="offer-link">
+                             <div class="w3-card-4 w3-hover-shadow w3-white">
+                                <!-- Obrazek -->
+                                <img src="@(string.IsNullOrEmpty(car.Image) ? "https://via.placeholder.com/300x200?text=Brak+Zdjecia" : car.Image)" 
+                                     class="offer-card-img" alt="@car.Model">
+                                
+                                <div class="w3-container w3-padding">
+                                    <h4 class="w3-text-teal"><b>@car.Model</b></h4>
+                                    <p class="price-text w3-large">@car.Price.ToString("N0") PLN</p>
+                                    <div class="w3-small w3-opacity">
+                                        <span class="w3-tag w3-light-grey w3-round">@car.Year</span>
+                                        <span class="w3-right">@car.FuelType</span>
+                                    </div>
+                                    <p class="w3-small w3-text-grey mt-2" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                                        @car.Description
+                                    </p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+
+    <!-- Formularz Dodawania (Prawa Strona - Sidebar) -->
+    <div class="w3-col m4">
+        <div class="w3-card-4 w3-white w3-padding w3-margin-bottom sticky-top" style="top: 100px; z-index: 1;">
+            <h4 class="w3-text-teal w3-border-bottom w3-padding-small">Sprzedaj auto</h4>
+            <EditForm Model="@newCar" OnValidSubmit="HandleValidSubmit" FormName="AddCarForm">
+                <DataAnnotationsValidator />
+                <ValidationSummary />
+
+                <div class="w3-section">
+                    <label class="w3-text-grey">Marka (ID)</label>
+                    <InputNumber @bind-Value="newCar.BrandId" class="w3-input w3-border w3-round" />
+                </div>
+                <div class="w3-section">
+                    <label class="w3-text-grey">Model</label>
+                    <InputText @bind-Value="newCar.Model" class="w3-input w3-border w3-round" placeholder="np. Astra" />
+                </div>
+                <div class="w3-row-padding" style="margin:0 -16px">
+                    <div class="w3-half w3-section">
+                        <label class="w3-text-grey">Rocznik</label>
+                        <InputNumber @bind-Value="newCar.Year" class="w3-input w3-border w3-round" />
+                    </div>
+                    <div class="w3-half w3-section">
+                        <label class="w3-text-grey">Cena (PLN)</label>
+                        <InputNumber @bind-Value="newCar.Price" class="w3-input w3-border w3-round" />
+                    </div>
+                </div>
+                 <div class="w3-row-padding" style="margin:0 -16px">
+                    <div class="w3-half w3-section">
+                        <label class="w3-text-grey">Moc (KM)</label>
+                        <InputNumber @bind-Value="newCar.HorsePower" class="w3-input w3-border w3-round" />
+                    </div>
+                    <div class="w3-half w3-section">
+                        <label class="w3-text-grey">Pojemność (L)</label>
+                        <InputNumber @bind-Value="newCar.EngineCapacity" class="w3-input w3-border w3-round" />
+                    </div>
+                </div>
+                 <div class="w3-section">
+                    <label class="w3-text-grey">Paliwo</label>
+                    <InputSelect @bind-Value="newCar.FuelType" class="w3-select w3-border w3-round">
+                        <option>Benzyna</option>
+                        <option>Diesel</option>
+                        <option>LPG</option>
+                        <option>Hybryda</option>
+                        <option>Elektryk</option>
+                    </InputSelect>
+                </div>
+                <div class="w3-section">
+                    <label class="w3-text-grey">Skrzynia</label>
+                    <InputSelect @bind-Value="newCar.Transmission" class="w3-select w3-border w3-round">
+                        <option>Manualna</option>
+                        <option>Automatyczna</option>
+                    </InputSelect>
+                </div>
+
+                <div class="w3-section">
+                    <label class="w3-text-grey">URL Zdjęcia</label>
+                    <InputText @bind-Value="newCar.Image" class="w3-input w3-border w3-round" placeholder="http://..." />
+                </div>
+                <div class="w3-section">
+                    <label class="w3-text-grey">Opis</label>
+                    <InputTextArea @bind-Value="newCar.Description" class="w3-input w3-border w3-round" rows="3" />
+                </div>
+
+                <button type="submit" class="w3-button w3-block w3-teal w3-hover-green w3-padding-large w3-round">Dodaj ogłoszenie</button>
+            </EditForm>
+        </div>
+    </div>
+</div>
+
+@code {
+    private List<Car>? cars;
+    private Car newCar = new Car();
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadCars();
+    }
+
+    private async Task LoadCars()
+    {
+        cars = await CarService.GetCars();
+    }
+
+    private async Task HandleValidSubmit()
+    {
+        // Walidacja minimalistyczna
+        if(string.IsNullOrWhiteSpace(newCar.Image))
+        {
+            newCar.Image = "https://via.placeholder.com/300x200?text=Auto";
+        }
+
+        await CarService.AddCar(newCar);
+        newCar = new Car(); // Reset
+        await LoadCars(); 
+    }
+}

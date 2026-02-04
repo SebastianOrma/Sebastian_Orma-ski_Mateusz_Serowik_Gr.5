@@ -1,0 +1,281 @@
+[
+    {
+        "Id": 1,
+        "BrandId": 3,
+        "Model": "Audi A5",
+        "Description": "Eleganckie Audi w idealnym stanie.",
+        "Year": 2018,
+        "Price": 120000,
+        "Color": "Srebrny",
+        "Image": "img/audi.webp",
+        "AdditionalImages": [
+            "img/audi (2).webp"
+        ],
+        "Transmission": "Automatyczna",
+        "EngineCapacity": 2.0,
+        "HorsePower": 190,
+        "FuelType": "Benzyna",
+        "IsDamaged": false,
+        "TechnicalData": []
+    },
+    {
+        "Id": 2,
+        "BrandId": 0,
+        "Model": "Chrysler 300C",
+        "Description": "Amerykańska limuzyna o niepowtarzalnym stylu.",
+        "Year": 2015,
+        "Price": 65000,
+        "Color": "Czarny",
+        "Image": "img/chrysler.webp",
+        "AdditionalImages": [
+            "img/chrysler 2.webp"
+        ],
+        "Transmission": "Automatyczna",
+        "EngineCapacity": 3.6,
+        "HorsePower": 290,
+        "FuelType": "Benzyna",
+        "IsDamaged": false,
+        "TechnicalData": []
+    },
+    {
+        "Id": 3,
+        "BrandId": 0,
+        "Model": "Honda Civic",
+        "Description": "Dynamiczna i niezawodna Honda.",
+        "Year": 2019,
+        "Price": 85000,
+        "Color": "Czerwony",
+        "Image": "img/honda.webp",
+        "AdditionalImages": [
+            "img/honda (2).webp"
+        ],
+        "Transmission": "Manualna",
+        "EngineCapacity": 1.5,
+        "HorsePower": 182,
+        "FuelType": "Benzyna",
+        "IsDamaged": false,
+        "TechnicalData": []
+    },
+    {
+        "Id": 4,
+        "BrandId": 0,
+        "Model": "Jaguar F-Pace",
+        "Description": "Luksusowy SUV ze sportowym charakterem.",
+        "Year": 2020,
+        "Price": 210000,
+        "Color": "Niebieski",
+        "Image": "img/jaguar.webp",
+        "AdditionalImages": [
+            "img/jaguar (2).webp"
+        ],
+        "Transmission": "Automatyczna",
+        "EngineCapacity": 2.0,
+        "HorsePower": 250,
+        "FuelType": "Diesel",
+        "IsDamaged": false,
+        "TechnicalData": []
+    },
+    {
+        "Id": 5,
+        "BrandId": 0,
+        "Model": "Kia Sportage",
+        "Description": "Popularny SUV, bogate wyposażenie.",
+        "Year": 2021,
+        "Price": 115000,
+        "Color": "Biały",
+        "Image": "img/kia.webp",
+        "AdditionalImages": [
+            "img/Kia(2).webp"
+        ],
+        "Transmission": "Automatyczna",
+        "EngineCapacity": 1.6,
+        "HorsePower": 177,
+        "FuelType": "Benzyna",
+        "IsDamaged": false,
+        "TechnicalData": []
+    },
+    {
+        "Id": 6,
+        "BrandId": 1,
+        "Model": "Mercedes GLC",
+        "Description": "Komfort i prestiż marki premium.",
+        "Year": 2019,
+        "Price": 195000,
+        "Color": "Szary",
+        "Image": "img/mercedes.webp",
+        "AdditionalImages": [
+            "img/mercedes (2).webp"
+        ],
+        "Transmission": "Automatyczna",
+        "EngineCapacity": 2.0,
+        "HorsePower": 245,
+        "FuelType": "Benzyna",
+        "IsDamaged": false,
+        "TechnicalData": []
+    },
+    {
+        "Id": 7,
+        "BrandId": 0,
+        "Model": "Nissan Qashqai",
+        "Description": "Miejski crossover, idealny na co dzień.",
+        "Year": 2018,
+        "Price": 75000,
+        "Color": "Czarny",
+        "Image": "img/nissan.webp",
+        "AdditionalImages": [
+            "img/nissan (2).webp"
+        ],
+        "Transmission": "Manualna",
+        "EngineCapacity": 1.2,
+        "HorsePower": 115,
+        "FuelType": "Benzyna",
+        "IsDamaged": false,
+        "TechnicalData": []
+    },
+    {
+        "Id": 8,
+        "BrandId": 0,
+        "Model": "Porsche 911",
+        "Description": "Legenda motoryzacji. Niesamowite osiągi.",
+        "Year": 2020,
+        "Price": 650000,
+        "Color": "Żółty",
+        "Image": "img/porsche.webp",
+        "AdditionalImages": [
+            "img/posche (2).webp"
+        ],
+        "Transmission": "Automatyczna",
+        "EngineCapacity": 3.0,
+        "HorsePower": 450,
+        "FuelType": "Benzyna",
+        "IsDamaged": false,
+        "TechnicalData": []
+    },
+    {
+        "Id": 9,
+        "BrandId": 0,
+        "Model": "SsangYong Korando",
+        "Description": "Solidny koreański SUV w dobrej cenie.",
+        "Year": 2022,
+        "Price": 99000,
+        "Color": "Wiśniowy",
+        "Image": "img/ssyong.webp",
+        "AdditionalImages": [
+            "img/ssyong (2).webp"
+        ],
+        "Transmission": "Automatyczna",
+        "EngineCapacity": 1.5,
+        "HorsePower": 163,
+        "FuelType": "Benzyna",
+        "IsDamaged": false,
+        "TechnicalData": []
+    },
+    {
+        "Id": 10,
+        "BrandId": 0,
+        "Model": "Subaru Outback",
+        "Description": "Kombi ze stałym napędem na cztery koła. Niezawodny.",
+        "Year": 2017,
+        "Price": 85000,
+        "Color": "Srebrny",
+        "Image": "img/subaru.webp",
+        "AdditionalImages": [
+            "img/subaru (2).webp"
+        ],
+        "Transmission": "Automatyczna",
+        "EngineCapacity": 2.5,
+        "HorsePower": 175,
+        "FuelType": "Benzyna",
+        "IsDamaged": false,
+        "TechnicalData": []
+    },
+    {
+        "Id": 11,
+        "BrandId": 0,
+        "Model": "Toyota Yaris",
+        "Description": "Ekonomiczne auto hybrydowe do miasta.",
+        "Year": 2021,
+        "Price": 72000,
+        "Color": "Biały",
+        "Image": "img/toyota.webp",
+        "AdditionalImages": [
+            "img/toyota (2).webp"
+        ],
+        "Transmission": "Automatyczna",
+        "EngineCapacity": 1.5,
+        "HorsePower": 116,
+        "FuelType": "Hybryda",
+        "IsDamaged": false,
+        "TechnicalData": []
+    },
+    {
+        "Id": 12,
+        "BrandId": 0,
+        "Model": "Toyota RAV4",
+        "Description": "Popularny, przestronny SUV hybrydowy.",
+        "Year": 2020,
+        "Price": 140000,
+        "Color": "Niebieski",
+        "Image": "img/toyota suv.webp",
+        "AdditionalImages": [
+            "img/toyota suv (2).webp"
+        ],
+        "Transmission": "Automatyczna",
+        "EngineCapacity": 2.5,
+        "HorsePower": 218,
+        "FuelType": "Hybryda",
+        "IsDamaged": false,
+        "TechnicalData": []
+    },
+    {
+        "Id": 13,
+        "BrandId": 4,
+        "Model": "Skoda Octavia",
+        "Description": "Praktyczne auto rodzinne.",
+        "Year": 2018,
+        "Price": 60000,
+        "Color": "Szary",
+        "Image": "img/skoda.webp",
+        "AdditionalImages": [],
+        "Transmission": "Manualna",
+        "EngineCapacity": 1.6,
+        "HorsePower": 115,
+        "FuelType": "Diesel",
+        "IsDamaged": false,
+        "TechnicalData": []
+    },
+    {
+        "Id": 14,
+        "BrandId": 0,
+        "Model": "Opel Insignia",
+        "Description": "Wygodny samochód na trasy.",
+        "Year": 2017,
+        "Price": 55000,
+        "Color": "Czarny",
+        "Image": "img/opel.webp",
+        "AdditionalImages": [],
+        "Transmission": "Manualna",
+        "EngineCapacity": 2.0,
+        "HorsePower": 170,
+        "FuelType": "Diesel",
+        "IsDamaged": false,
+        "TechnicalData": []
+    },
+    {
+        "Id": 15,
+        "BrandId": 0,
+        "Model": "Volkswagen Golf",
+        "Description": "Klasyk w swojej klasie.",
+        "Year": 2019,
+        "Price": 75000,
+        "Color": "Srebrny",
+        "Image": "img/vw.webp",
+        "AdditionalImages": [],
+        "Transmission": "Automatyczna",
+        "EngineCapacity": 1.5,
+        "HorsePower": 150,
+        "FuelType": "Benzyna",
+        "IsDamaged": false,
+        "TechnicalData": []
+    }
+]
